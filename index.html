@@ -1,1 +1,71 @@
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a32">
+  <title>LedgerLeaf | Business Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="LedgerLeaf home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" focusable="false">
+            <path d="M16 3.5 26 7v7.2c0 6.4-4.1 11.7-10 14.3-5.9-2.6-10-7.9-10-14.3V7l10-3.5Z"></path>
+            <path d="m10.5 16.2 3.6 3.6 7.6-8"></path>
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>LedgerLeaf</strong><span class="brand-purpose">BUSINESS MANAGEMENT</span></span>
+      </a>
+      <div class="business-switch">
+        <label for="business-select">SELECT A BUSINESS</label>
+        <select id="business-select" aria-label="Select business"></select>
+      </div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>◫</span> Dashboard</button>
+        <button class="nav-link" data-view="products"><span>▦</span> Products & inventory</button>
+        <button class="nav-link" data-view="categories"><span>▧</span> Categories</button>
+        <button class="nav-link" data-view="earnings"><span>◒</span> Monthly earnings</button>
+        <button class="nav-link" data-view="sales"><span>↗</span> Sales</button>
+        <button class="nav-link" data-view="expenses"><span>↘</span> Expenses</button>
+        <button class="nav-link" data-view="payables"><span>◎</span> Suppliers & payables</button>
+        <button class="nav-link" data-view="investors"><span>♙</span> Investors</button>
+        <button class="nav-link" data-view="cash"><span>₱</span> Cash flow</button>
+        <button class="nav-link" data-view="notifications"><span>◉</span> Due notifications</button>
+        <button class="nav-link" data-view="restocking"><span>⇧</span> Smart restocking</button>
+        <button class="nav-link" data-view="reports"><span>▤</span> Reports</button>
+        <div class="nav-divider"></div>
+        <button class="nav-link" data-view="receipts"><span>▣</span> Receipt maker</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
+        <button class="nav-link" data-view="businesses"><span>⌂</span> Businesses</button>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="status-dot"></span>
+        <span>Saved on this device</span>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow" id="page-eyebrow">OVERVIEW</div>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="today-label" id="today-label"></span>
+          <button class="button button-quiet" id="export-data-button" type="button">Export backup</button>
+        </div>
+      </header>
+      <div id="all-business-notice" class="notice notice-info hidden">
+        All Businesses is a consolidated, view-only overview. Select an individual business to add or change records.
+      </div>
+      <section id="content" class="content" aria-live="polite"></section>
+      <footer class="footer-note">LedgerLeaf · Philippine Peso (₱) · Data is stored locally in this browser</footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+</body>
+</html>
